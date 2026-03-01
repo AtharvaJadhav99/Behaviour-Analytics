@@ -1,0 +1,6 @@
+**/*.log
+**/.DS_Store
+.env.salesforce
+.venv/**
+outputs/**
+data/raw/**

@@ -1,0 +1,68 @@
+[paths]
+raw_dir = "data/raw"
+processed_dir = "data/processed"
+outputs_dir = "outputs"
+samhsa_file = "samhsa_national_directory_su_2024.xlsx"
+outcomes_file = "public_outcomes_2020_2023.csv"
+cdc_or_file = "cdc_or_monthly_overdose_deaths.csv"
+cdc_us_file = "cdc_us_monthly_overdose_deaths.csv"
+db_file = "behavioral_health_public_analytics.db"
+
+[features]
+has_outpatient = ["OP"]
+has_residential = ["RES", "RL", "RPE"]
+has_detox = ["DT", "ADTX", "BDTX", "CDTX", "MDTX", "ODTX", "MDET"]
+has_mat = ["METH", "BU", "NU", "NRT", "MM"]
+has_cooccurring = ["SUMH"]
+has_telehealth = ["TELE"]
+has_veterans_program = ["VET"]
+has_women_program = ["WN", "PW"]
+has_criminal_justice = ["CJ"]
+
+[scoring.weights]
+has_mat = 35
+has_cooccurring = 25
+has_outpatient = 15
+has_detox = 10
+has_telehealth = 10
+has_veterans_program = 5
+
+[facility_filters]
+exclude_name_patterns = []
+
+[shortlist]
+state = "OR"
+require_flags = ["has_outpatient", "has_mat", "has_cooccurring"]
+sort_columns = ["priority_score", "service_code_count", "city", "name1"]
+sort_ascending = [false, false, true, true]
+dedupe_columns = ["name1", "street1", "city"]
+max_records = 80
+
+[salesforce_defaults]
+lead_source = "Public Treatment Directory 2024"
+status = "Open - Not Contacted"
+description_template = "Behavioral health partner candidate for referral network expansion. Flags: MAT={has_mat}, Co-occurring={has_cooccurring}, Telehealth={has_telehealth}"
+
+[salesforce_files]
+lead_csv = "salesforce/referral_leads.csv"
+safe_lead_csv = "salesforce/referral_leads_safe.csv"
+
+[dashboard]
+top_states_limit = 10
+overdose_trend_months = 24
+
+[tables]
+facilities = "facilities"
+state_summary = "state_summary"
+outcomes = "public_outcomes"
+cdc_or_trend = "cdc_or_overdose_trend"
+cdc_us_trend = "cdc_us_overdose_trend"
+
+[data_quality]
+facilities_min_rows = 10000
+state_summary_min_rows = 50
+shortlist_min_rows = 1
+cdc_freshness_max_age_months = 18
+facilities_required_columns = ["name1", "state", "service_codes", "priority_score", "has_mat", "has_cooccurring"]
+state_summary_required_columns = ["state", "facilities", "mat_rate", "cooccurring_rate", "telehealth_rate"]
+shortlist_required_columns = ["Company", "Street", "City", "State", "PostalCode", "Phone", "LeadSource", "Status"]

@@ -1,0 +1,30 @@
+<aura:component
+    controller="FacilityOutreachDashboardController"
+    implements="flexipage:availableForAllPageTypes,force:appHostable"
+    access="global"
+>
+    <aura:attribute name="totalFacilities" type="Integer"/>
+    <aura:attribute name="oregonFacilities" type="Integer"/>
+    <aura:attribute name="oregonMatCoverage" type="Decimal"/>
+    <aura:attribute name="isLoading" type="Boolean" default="true"/>
+    <aura:attribute name="errorMessage" type="String"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <lightning:card title="Behavioral Health Coverage Snapshot">
+        <div class="slds-p-around_medium">
+            <aura:if isTrue="{!v.isLoading}">
+                <lightning:spinner size="small" alternativeText="Loading metrics"/>
+            </aura:if>
+
+            <aura:if isTrue="{!not(empty(v.errorMessage))}">
+                <div class="slds-text-color_error slds-m-bottom_small">{!v.errorMessage}</div>
+            </aura:if>
+
+            <p><strong>Imported Facilities:</strong> {!v.totalFacilities}</p>
+            <p><strong>Oregon Facilities:</strong> {!v.oregonFacilities}</p>
+            <p><strong>Oregon MAT Coverage:</strong> {!v.oregonMatCoverage}%</p>
+            <p class="slds-m-top_small">Data source: Salesforce Leads (dynamic query)</p>
+        </div>
+    </lightning:card>
+</aura:component>

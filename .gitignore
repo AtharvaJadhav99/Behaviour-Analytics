@@ -1,0 +1,9 @@
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+outputs/
+data/raw/
+data/processed/
+salesforce/referral_leads.csv
+salesforce/referral_leads_safe.csv

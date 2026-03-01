@@ -1,0 +1,11 @@
+{
+  "packageDirectories": [
+    {
+      "path": "force-app",
+      "default": true
+    }
+  ],
+  "namespace": "",
+  "oauthLocalPort": 1729,
+  "sourceApiVersion": "66.0"
+}

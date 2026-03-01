@@ -1,0 +1,11 @@
+[shortlist]
+state = "WA"
+max_records = 60
+
+[scoring.weights]
+has_mat = 40
+has_cooccurring = 30
+
+[data_quality]
+shortlist_min_rows = 5
+cdc_freshness_max_age_months = 24
