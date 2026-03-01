@@ -1,6 +1,6 @@
 # Behavioral Health Public Analytics Project
 
-Recruiter-ready Data Analyst project aligned to behavioral health operations: data ingestion, SQL-ready modeling, executive reporting, and Salesforce outreach activation with Aura UI.
+Data Analysis project aligned to behavioral health operations: data ingestion, SQL-ready modeling, executive reporting, and Salesforce outreach activation with Aura UI.
 
 ## Data Safety
 - Uses only public, organization-level datasets
@@ -18,11 +18,6 @@ Recruiter-ready Data Analyst project aligned to behavioral health operations: da
 2. CDC overdose trends (`data/raw/cdc_or_monthly_overdose_deaths.csv`, `data/raw/cdc_us_monthly_overdose_deaths.csv`)
 3. Public outcomes benchmark (`data/raw/public_outcomes_2020_2023.csv`)
 
-Yes, the public outcomes benchmark data is used. It is loaded in `src/build_pipeline.py`, written to:
-- `data/processed/public_outcomes_2020_2023.csv`
-- SQL table `public_outcomes`
-- leadership report context (`outputs/executive_brief.md`)
-
 ## What The Pipeline Does
 1. Ingests raw files and standardizes facility records
 2. Maps service codes to capability flags (MAT, co-occurring, telehealth, etc.)
@@ -33,21 +28,12 @@ Yes, the public outcomes benchmark data is used. It is loaded in `src/build_pipe
 7. Runs quality checks (schema, row counts, freshness)
 
 ## SQL And Report Outputs
-- SQL database: `outputs/behavioral_health_public_analytics.db` (generated at runtime)
+- SQL database: `outputs/behavioral_health_public_analytics.db`
 - SQL tables: `facilities`, `state_summary`, `public_outcomes`, `cdc_or_overdose_trend`, `cdc_us_overdose_trend`
 - Query pack: `sql/analysis_queries.sql`
 - Executive brief: `outputs/executive_brief.md` (generated at runtime)
 - Run manifests/logs: `outputs/runs/<run_id>/` (generated at runtime)
 
-## Latest Local Snapshot
-- Facilities analyzed: 12,200
-- States/territories summarized: 54
-- Oregon facilities: 187
-- Oregon outreach shortlist rows: 39
-- U.S. MAT coverage: 68.5%
-- Oregon MAT coverage: 60.4%
-- Latest CDC month in local files: 2025-09
-- Public outcomes years used: 2020, 2021, 2023
 
 ## Salesforce + Aura (What We Did)
 1. Generated Lead import files from shortlist:
@@ -58,28 +44,5 @@ Yes, the public outcomes benchmark data is used. It is loaded in `src/build_pipe
 4. Used Salesforce as the outreach execution layer (not just analytics storage)
 5. Aura KPIs are live from Salesforce query (Apex), not hardcoded defaults
 
-## Run
-```bash
-cd behavioral_health_public_analytics_project
-source .venv/bin/activate
-./src/download_public_data.sh
-./scripts/run_prod.sh
-python salesforce/export_salesforce_csv.py
-```
-
-## Config
-- Main: `config/pipeline.toml`
-- Override example: `config/override.example.toml`
-
-```bash
-./scripts/run_prod.sh config/override.example.toml
-```
-
-## Key Files
-- Pipeline: `src/build_pipeline.py`
-- Production runner: `src/run_production.py`
-- Data quality: `src/data_quality.py`
-- SQL: `sql/schema.sql`, `sql/analysis_queries.sql`
-- Salesforce scripts: `salesforce/`
 - Aura source: `force-app/main/default/aura/FacilityOutreachDashboard/`
 - Apex controller: `force-app/main/default/classes/FacilityOutreachDashboardController.cls`
