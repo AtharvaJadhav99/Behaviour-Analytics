@@ -35,7 +35,7 @@ Data Analysis project aligned to behavioral health operations: data ingestion, S
 - Run manifests/logs: `outputs/runs/<run_id>/` (generated at runtime)
 
 
-## Salesforce + Aura (What We Did)
+## Salesforce + Aura
 1. Generated Lead import files from shortlist:
    - `salesforce/referral_leads.csv`
    - `salesforce/referral_leads_safe.csv` (minimal fields: LastName, Company, City, State, Description)
@@ -43,6 +43,3 @@ Data Analysis project aligned to behavioral health operations: data ingestion, S
 3. Added Aura component `FacilityOutreachDashboard` to a Lightning page
 4. Used Salesforce as the outreach execution layer (not just analytics storage)
 5. Aura KPIs are live from Salesforce query (Apex), not hardcoded defaults
-
-- Aura source: `force-app/main/default/aura/FacilityOutreachDashboard/`
-- Apex controller: `force-app/main/default/classes/FacilityOutreachDashboardController.cls`
