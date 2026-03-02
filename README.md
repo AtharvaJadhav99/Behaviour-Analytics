@@ -6,7 +6,7 @@ Data Analysis project aligned to behavioral health operations: data ingestion, S
 - Uses only public, organization-level datasets
 - No patient-level PHI/PII and no personal contact data from individuals
 
-## JD Alignment
+## Project Alignment
 - Build and maintain data collection + reporting pipeline
 - Analyze clinical/operational public-health trends
 - Produce SQL-ready datasets and leadership summary outputs
